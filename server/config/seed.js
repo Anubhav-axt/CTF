@@ -4,6 +4,7 @@ const connectDB = require("./db");
 const User = require("../models/User");
 const Question = require("../models/Question");
 const Submission = require("../models/Submission");
+const bcrypt = require("../utils/bcrypt");
 const { challenges, users } = require("./seedData");
 
 const seedDatabase = async ({ force = false } = {}) => {
@@ -20,7 +21,14 @@ const seedDatabase = async ({ force = false } = {}) => {
 
   if (force || questionCount === 0) {
     await Question.deleteMany({});
-    await Question.insertMany(challenges);
+    const protectedChallenges = await Promise.all(challenges.map(async (challenge) => {
+      const { flag, ...safeChallenge } = challenge;
+      return {
+        ...safeChallenge,
+        flagHash: await bcrypt.hash(flag, 12)
+      };
+    }));
+    await Question.insertMany(protectedChallenges);
   }
 
   if (force || userCount === 0) {

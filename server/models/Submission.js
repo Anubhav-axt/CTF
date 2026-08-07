@@ -14,11 +14,11 @@ const submissionSchema = new mongoose.Schema(
       required: true,
       index: true
     },
-    submittedFlag: {
+    submittedFlagHash: {
       type: String,
       required: true,
       trim: true,
-      maxlength: 200
+      select: false
     },
     correct: {
       type: Boolean,

@@ -2,6 +2,7 @@ const Question = require("../models/Question");
 const User = require("../models/User");
 const Submission = require("../models/Submission");
 const asyncHandler = require("../utils/asyncHandler");
+const bcrypt = require("../utils/bcrypt");
 
 const slugify = (text) => text
   .toLowerCase()
@@ -71,7 +72,7 @@ const getSubmissions = asyncHandler(async (req, res) => {
 });
 
 const getQuestionsForAdmin = asyncHandler(async (req, res) => {
-  const questions = await Question.find().select("+flag").sort({ createdAt: 1 });
+  const questions = await Question.find().sort({ createdAt: 1 });
   return res.json({ success: true, questions });
 });
 
@@ -82,7 +83,7 @@ const createQuestion = asyncHandler(async (req, res) => {
     description: req.body.description,
     category: req.body.category,
     difficulty: req.body.difficulty,
-    flag: req.body.flag,
+    flagHash: await bcrypt.hash(req.body.flag, 12),
     hint: req.body.hint,
     points: 100,
     attachments: req.body.attachments || [],
@@ -94,11 +95,11 @@ const createQuestion = asyncHandler(async (req, res) => {
   }
 
   const question = await Question.create(payload);
-  return res.status(201).json({ success: true, question });
+  return res.status(201).json({ success: true, question: question.safeJSON() });
 });
 
 const updateQuestion = asyncHandler(async (req, res) => {
-  const question = await Question.findById(req.params.id).select("+flag");
+  const question = await Question.findById(req.params.id).select("+flag +flagHash");
 
   if (!question) {
     return res.status(404).json({ success: false, message: "Challenge not found" });
@@ -109,11 +110,15 @@ const updateQuestion = asyncHandler(async (req, res) => {
     "description",
     "category",
     "difficulty",
-    "flag",
     "hint"
   ].forEach((field) => {
     if (req.body[field] !== undefined) question[field] = req.body[field];
   });
+
+  if (req.body.flag) {
+    question.flagHash = await bcrypt.hash(req.body.flag, 12);
+    question.flag = undefined;
+  }
 
   if (req.body.slug !== undefined) question.slug = req.body.slug || slugify(question.title);
   if (req.body.attachments !== undefined) question.attachments = req.body.attachments;
@@ -123,7 +128,7 @@ const updateQuestion = asyncHandler(async (req, res) => {
   }
 
   await question.save();
-  return res.json({ success: true, question });
+  return res.json({ success: true, question: question.safeJSON() });
 });
 
 const deleteQuestion = asyncHandler(async (req, res) => {

@@ -398,7 +398,7 @@ const renderChallenge = async () => {
           <div class="attempt-list">
             ${question.attempts.map((attempt) => `
               <div class="list-item">
-                <span>${escapeHtml(attempt.submittedFlag)}</span>
+                <span>${attempt.correct ? "Correct flag" : "Incorrect flag"}</span>
                 <span class="tag ${attempt.correct ? "green" : "red"}">${attempt.scoreDelta}</span>
               </div>
             `).join("") || `<div class="list-item">No attempts yet</div>`}
@@ -577,7 +577,7 @@ const renderAdmin = async () => {
             <label>Description</label><textarea name="description" required></textarea>
             <label>Category</label><select name="category">${["Web", "Linux", "OSINT", "Cryptography", "Networking", "Reverse Engineering", "Forensics", "Steganography", "JavaScript", "Miscellaneous"].map((c) => `<option>${c}</option>`).join("")}</select>
             <label>Difficulty</label><select name="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select>
-            <label>Flag</label><input name="flag" required placeholder="flag{admin_created}">
+            <label>Flag</label><input name="flag" placeholder="Leave blank to keep the protected flag">
             <label>Hint</label><textarea name="hint" required></textarea>
             <label><input type="checkbox" name="isDaily" value="true"> Daily challenge</label>
             <button id="questionSaveButton" class="btn primary" type="submit">Create</button>
@@ -609,7 +609,7 @@ const renderAdmin = async () => {
             <div class="admin-list">
               ${questions.questions.map((question) => `
                 <div class="list-item">
-                  <span>${escapeHtml(question.title)} · ${escapeHtml(question.category)} · ${escapeHtml(question.flag)}</span>
+                  <span>${escapeHtml(question.title)} · ${escapeHtml(question.category)} · flag protected</span>
                   <span class="row-actions" style="margin-top:0">
                     <button class="btn yellow edit-question" data-payload="${encodeURIComponent(JSON.stringify(question))}">Edit</button>
                     <button class="btn red delete-question" data-id="${question._id}">Delete</button>
@@ -703,7 +703,7 @@ const renderAdmin = async () => {
         form.elements.description.value = question.description;
         form.elements.category.value = question.category;
         form.elements.difficulty.value = question.difficulty;
-        form.elements.flag.value = question.flag;
+        form.elements.flag.value = "";
         form.elements.hint.value = question.hint;
         form.elements.isDaily.checked = Boolean(question.isDaily);
         $("#questionSaveButton").textContent = "Update";

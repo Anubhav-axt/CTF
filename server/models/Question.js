@@ -44,7 +44,12 @@ const questionSchema = new mongoose.Schema(
     },
     flag: {
       type: String,
-      required: true,
+      trim: true,
+      select: false,
+      deprecated: true
+    },
+    flagHash: {
+      type: String,
       trim: true,
       select: false
     },
@@ -96,7 +101,7 @@ questionSchema.methods.safeJSON = function safeJSON(user = null) {
     points: this.points,
     attachments: this.attachments,
     isDaily: this.isDaily,
-    status: solved ? "Solved" : "Attempted",
+    status: solved ? "Solved" : "Open",
     solved,
     hinted,
     createdAt: this.createdAt

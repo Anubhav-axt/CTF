@@ -1,6 +1,7 @@
 require("dotenv").config();
 
 const path = require("path");
+const fs = require("fs");
 const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");
@@ -14,6 +15,8 @@ const errorHandler = require("./middleware/errorHandler");
 const app = express();
 const clientPath = path.join(__dirname, "..", "client");
 const uploadsPath = path.join(__dirname, "uploads");
+
+fs.mkdirSync(uploadsPath, { recursive: true });
 
 app.set("trust proxy", 1);
 
@@ -32,7 +35,15 @@ app.use(
   })
 );
 
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || true, credentials: true }));
+const allowedOrigins = (process.env.CLIENT_ORIGIN || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(cors({
+  origin: allowedOrigins.length ? allowedOrigins : false,
+  credentials: true
+}));
 app.use(express.json({ limit: "250kb" }));
 app.use(express.urlencoded({ extended: true, limit: "250kb" }));
 app.use(mongoSanitize());
@@ -55,7 +66,6 @@ app.use("/uploads", express.static(uploadsPath));
 app.use(express.static(clientPath));
 
 app.use("/api", apiRouter);
-app.use(apiRouter);
 
 app.get("/health", (req, res) => {
   res.json({ success: true, status: "ok" });
@@ -70,7 +80,7 @@ app.get("*", (req, res) => {
     return res.status(404).json({ success: false, message: "API route not found" });
   }
 
-  return res.sendFile(path.join(clientPath, "index.html"));
+  return res.status(404).sendFile(path.join(clientPath, "index.html"));
 });
 
 app.use(errorHandler);

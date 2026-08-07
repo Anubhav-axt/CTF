@@ -4,6 +4,7 @@ const User = require("../models/User");
 const Submission = require("../models/Submission");
 const asyncHandler = require("../utils/asyncHandler");
 const { computeAchievements } = require("../utils/achievements");
+const bcrypt = require("../utils/bcrypt");
 
 const getStatuses = async (userId) => {
   const submissions = await Submission.find({ userId }).select("questionId correct");
@@ -44,7 +45,7 @@ const getQuestion = asyncHandler(async (req, res) => {
   const attempts = await Submission.find({ userId: req.user._id, questionId: question._id })
     .sort({ createdAt: -1 })
     .limit(8)
-    .select("submittedFlag correct usedHint scoreDelta createdAt");
+    .select("correct usedHint scoreDelta createdAt");
 
   const statusMap = await getStatuses(req.user._id);
 
@@ -59,7 +60,7 @@ const getQuestion = asyncHandler(async (req, res) => {
 });
 
 const submitFlag = asyncHandler(async (req, res) => {
-  const question = await Question.findById(req.params.id).select("+flag");
+  const question = await Question.findById(req.params.id).select("+flag +flagHash");
 
   if (!question) {
     return res.status(404).json({ success: false, message: "Challenge not found" });
@@ -68,7 +69,15 @@ const submitFlag = asyncHandler(async (req, res) => {
   const user = await User.findById(req.user._id);
   const submittedFlag = String(req.body.flag || "").trim();
   const alreadySolved = user.solvedQuestions.some((id) => id.toString() === question._id.toString());
-  const correct = submittedFlag === question.flag;
+  const correct = question.flagHash
+    ? await bcrypt.compare(submittedFlag, question.flagHash)
+    : submittedFlag === question.flag;
+
+  if (!question.flagHash && question.flag) {
+    question.flagHash = await bcrypt.hash(question.flag, 12);
+    question.flag = undefined;
+    await question.save();
+  }
   let scoreDelta = 0;
   let message = "";
 
@@ -76,7 +85,7 @@ const submitFlag = asyncHandler(async (req, res) => {
     await Submission.create({
       userId: user._id,
       questionId: question._id,
-      submittedFlag,
+      submittedFlagHash: await bcrypt.hash(submittedFlag, 10),
       correct: true,
       usedHint: user.hintedQuestions.some((id) => id.toString() === question._id.toString()),
       scoreDelta: 0
@@ -95,7 +104,7 @@ const submitFlag = asyncHandler(async (req, res) => {
     scoreDelta = question.points;
     user.score = Math.min(1000, user.score + question.points);
     user.solvedQuestions.addToSet(question._id);
-    message = "+100 points. Flag captured.";
+    message = `+${question.points} points. Flag captured.`;
   } else {
     scoreDelta = -10;
     user.score = Math.max(0, user.score - 10);
@@ -108,7 +117,7 @@ const submitFlag = asyncHandler(async (req, res) => {
   await Submission.create({
     userId: user._id,
     questionId: question._id,
-    submittedFlag,
+    submittedFlagHash: await bcrypt.hash(submittedFlag, 10),
     correct,
     usedHint,
     scoreDelta
@@ -166,7 +175,12 @@ const getDailyChallenge = asyncHandler(async (req, res) => {
 
   return res.json({
     success: true,
-    question: question.safeJSON(req.user)
+    question: {
+      ...question.safeJSON(req.user),
+      status: req.user.solvedQuestions.some((id) => id.toString() === question._id.toString())
+        ? "Solved"
+        : "Open"
+    }
   });
 });
 
