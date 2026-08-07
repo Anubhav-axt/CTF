@@ -1,0 +1,6 @@
+total 4
+-rw-r--r-- 1 player ctf 120 Feb 14 09:00 grocery.txt
+-rwx------ 1 player ctf  88 Feb 14 09:02 secret-runner.sh
+-rw-rw-r-- 1 player ctf 200 Feb 14 09:04 scrapbook.md
+
+Answer with the flag for the concept this listing teaches.

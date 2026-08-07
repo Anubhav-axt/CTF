@@ -1,0 +1,3 @@
+313 42 7 19 42 81 7 19 55 81 55 144 144
+
+Every number has a pair except one.

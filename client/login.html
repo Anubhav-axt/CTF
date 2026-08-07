@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | CyberCTF</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/app.js"></script>
+  </head>
+  <body class="is-guest">
+    <div class="site-shell">
+      <nav class="navbar">
+        <a class="brand" href="/index.html"><span class="brand-mark">C</span> CyberCTF</a>
+        <div class="nav-links">
+          <a data-nav href="/index.html">Home</a><a data-nav href="/leaderboard.html">Leaderboard</a><a data-nav href="/about.html">About</a><a data-nav class="guest-only" href="/register.html">Register</a><button id="themeToggle" class="icon-btn" title="Toggle dark mode">◐</button>
+        </div>
+      </nav>
+      <main class="split-auth">
+        <section class="paper-card form-card">
+          <h1 class="page-title">Login</h1>
+          <form id="loginForm" class="field">
+            <label>Email</label><input name="email" type="email" required autocomplete="email">
+            <label>Password</label><input name="password" type="password" required autocomplete="current-password">
+            <button class="btn primary" type="submit">Enter Arena</button>
+          </form>
+          <form id="forgotForm" class="field" style="margin-top:24px">
+            <label>Forgot Password</label><input name="email" type="email" required placeholder="email@example.com">
+            <button class="btn yellow" type="submit">Get Reset Code</button>
+          </form>
+          <form id="resetForm" class="field" style="margin-top:24px">
+            <label>Reset Email</label><input name="email" type="email" required>
+            <label>OTP</label><input name="otp" inputmode="numeric" required>
+            <label>New Password</label><input name="password" type="password" required>
+            <button class="btn green" type="submit">Reset Password</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

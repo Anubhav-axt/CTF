@@ -1,0 +1,6 @@
+Visitor cookie observed during testing:
+
+theme=poppy
+notebook_id=84
+draft_label=cookie_crumble_capture
+save_state=local

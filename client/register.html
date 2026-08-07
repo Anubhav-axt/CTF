@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register | CyberCTF</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/app.js"></script>
+  </head>
+  <body class="is-guest">
+    <div class="site-shell">
+      <nav class="navbar">
+        <a class="brand" href="/index.html"><span class="brand-mark">C</span> CyberCTF</a>
+        <div class="nav-links">
+          <a data-nav href="/index.html">Home</a><a data-nav href="/leaderboard.html">Leaderboard</a><a data-nav href="/about.html">About</a><a data-nav class="guest-only" href="/login.html">Login</a><button id="themeToggle" class="icon-btn" title="Toggle dark mode">◐</button>
+        </div>
+      </nav>
+      <main class="split-auth">
+        <section class="paper-card form-card">
+          <h1 class="page-title">Register</h1>
+          <form id="registerForm" class="field">
+            <label>Username</label><input name="username" required minlength="3" autocomplete="username">
+            <label>Email</label><input name="email" type="email" required autocomplete="email">
+            <label>Password</label><input name="password" type="password" required autocomplete="new-password">
+            <button class="btn primary" type="submit">Create Account</button>
+          </form>
+          <form id="verifyForm" class="field" style="margin-top:24px">
+            <label>Email OTP</label><input name="otp" inputmode="numeric" placeholder="123456">
+            <button class="btn green" type="submit">Verify Email</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

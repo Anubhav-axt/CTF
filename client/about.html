@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About | CyberCTF</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script defer src="/js/api.js"></script>
+    <script defer src="/js/app.js"></script>
+  </head>
+  <body class="is-guest">
+    <div class="site-shell">
+      <nav class="navbar">
+        <a class="brand" href="/index.html"><span class="brand-mark">C</span> CyberCTF</a>
+        <div class="nav-links">
+          <a data-nav href="/index.html">Home</a><a data-nav class="auth-only" href="/problems.html">Problems</a><a data-nav href="/leaderboard.html">Leaderboard</a><a data-nav href="/about.html">About</a><a data-nav class="auth-only" href="/dashboard.html">Dashboard</a><a data-nav class="auth-only" href="/profile.html">Profile</a><button id="themeToggle" class="icon-btn" title="Toggle dark mode">◐</button><button id="logoutBtn" class="auth-only">Logout</button>
+        </div>
+      </nav>
+      <main class="container section">
+        <h1 class="page-title">About CyberCTF</h1>
+        <section class="grid two" style="margin-top:28px">
+          <article class="paper-card"><h2>What is CTF?</h2><p>Capture The Flag challenges are security puzzles where players inspect systems, files, clues, and code to submit a secret in the `flag{...}` format.</p></article>
+          <article class="paper-card"><h2>Rules</h2><p>Do not attack infrastructure, automate abuse, share flags, or bypass scoring. Solve the challenge material and submit through the platform.</p></article>
+          <article class="paper-card"><h2>Scoring</h2><p>Each of the 10 seeded questions is worth 100 points. Correct submissions add 100, wrong submissions remove 10, and the maximum score is 1000.</p></article>
+          <article class="paper-card"><h2>Hints</h2><p>The floating sticky-note hint costs 5 points the first time per question. Reopening the same hint is free.</p></article>
+          <article class="paper-card"><h2>FAQ</h2><p>Flags are checked only by the backend. Duplicate correct submissions are recorded but never rewarded twice.</p></article>
+          <article class="paper-card"><h2>Technologies</h2><p>HTML5, handcrafted CSS3, vanilla JavaScript, Node.js, Express, MongoDB, Mongoose, JWT, bcrypt, Helmet, rate limiting, CORS, and request validation.</p></article>
+          <article class="paper-card"><h2>Developer</h2><p>CyberCTF is designed as a polished full-stack cybersecurity learning platform with a premium scrapbook interface.</p></article>
+          <article class="paper-card"><h2>Negative Marking</h2><p>Wrong attempts matter. The scoreboard shows misses and hints so clean solving is visible.</p></article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
